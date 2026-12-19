@@ -1,7 +1,5 @@
 package org.firstinspires.ftc.teamcode;
 
-//TODO: Check Hardware Map in Config on Driver Station
-
 import static com.qualcomm.robotcore.hardware.DcMotor.ZeroPowerBehavior.BRAKE;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
@@ -184,8 +182,12 @@ public class StarterTeleOp extends OpMode {
     void intake(){
         if (gamepad1.right_bumper){
             intake.setPower(1);
-            leftIntakeServo.setPower(-1);//TODO: Debug Left Intake Servo, spins in wrong direction, and spins inconsistently
+            leftIntakeServo.setPower(-1);
             rightIntakeServo.setPower(-1);
+        } else if (gamepad1.left_bumper) {
+            intake.setPower(-1);
+            leftIntakeServo.setPower(1);
+            rightIntakeServo.setPower(1);
         } else {
             intake.setPower(0);
             leftIntakeServo.setPower(0);
@@ -267,14 +269,19 @@ public class StarterTeleOp extends OpMode {
          */
 
         //intake.setPower(intakePower);
-        leftIntakeServo.setPower(intakePower);
-        rightIntakeServo.setPower(intakePower);
+        //leftIntakeServo.setPower(intakePower);
+        //rightIntakeServo.setPower(intakePower);
 
         /*
          * Show motor powers on the Driver Station via telemetry.
          */
-        telemetry.addData("Motors", "left (%.2f), right (%.2f)", leftFrontPower, rightFrontPower);
-        telemetry.addData("Triggers", "left (%.2f, right (%.2f)",gamepad1.left_trigger, gamepad1.right_trigger);
+        //telemetry.addData("Motors", "left front(%.2f), right front(%.2f), left back(%.2f), right back(%.2f)", leftFrontPower, rightFrontPower, leftBackPower, rightBackPower);
+        //telemetry.addData("Triggers", "left (%.2f, right (%.2f)",gamepad1.left_trigger, gamepad1.right_trigger);
+        //telemetry.addData("Launcher", "Velocity (%.2f), Target (%.2f)", launcher.getVelocity(), LAUNCHER_TARGET_VELOCITY);
+        //telemetry.addData("Intake", "Power (%.2f)", intakePower);
+        //telemetry.addData("Windmill", "Power (%.2f)", windmillPower);
+        //telemetry.addData("Intake Servos", "left (%.2f), right (%.2f)", leftIntakeServo.getPower(), rightIntakeServo.getPower());
+        //telemetry.update();
     }
 
     /*
